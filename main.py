@@ -11,6 +11,7 @@ class enemy:
     def __init__(self, nombre, ataque):
         self.nombre = nombre
         self.ataque = ataque
+        self.vida = 100
 
 def creador_enemigos():
     nombres = ["sorbes","tolios","garatus","ermios","curios"]
@@ -79,6 +80,16 @@ def historia(jugador):
             elif opcion == 3:
                 enemigo = creador_enemigos()
                 print(f"encontraste a {enemigo.nombre}")
+                while True:
+                    decision_pelear = input("quieres pelear?")
+                    if decision_pelear == "si":
+                        enemigo.vida -= jugador.ataque
+                        print(f"has atacado a {enemigo.nombre} el enemigo pierde{enemigo.vida}")
+                        if enemigo.vida == 0:
+                            print("mataste al enemigo")
+                            break
+                    
+                    
             elif opcion == 911:
                 print("para limpiar la consola marque 10, para salir del todo marque 0")
         
